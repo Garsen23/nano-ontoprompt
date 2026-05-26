@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>nano-ontoprompt 上传文档模板与说明书</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #d7dde6;
+      --soft: #f5f7fa;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --warn: #9a3412;
+      --warn-soft: #fff7ed;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 28px 72px;
+    }
+
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      font-size: 13px;
+    }
+
+    .meta div {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 6px;
+    }
+
+    nav {
+      margin: 24px 0 34px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      border-radius: 8px;
+    }
+
+    nav h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    nav ol {
+      margin: 0;
+      padding-left: 22px;
+      columns: 2;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    section {
+      margin-top: 34px;
+      padding-top: 4px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      line-height: 1.3;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    h4 {
+      margin: 18px 0 8px;
+      font-size: 15px;
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin-top: 8px; padding-left: 24px; }
+
+    .note {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 14px;
+      margin: 12px 0 18px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .warning {
+      border-left: 4px solid var(--warn);
+      background: var(--warn-soft);
+      padding: 12px 14px;
+      margin: 12px 0 18px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 22px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #eef2f7;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 14px 16px;
+      overflow: auto;
+      border-radius: 8px;
+      line-height: 1.55;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .checklist li {
+      margin-bottom: 6px;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: #ffffff;
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .page { padding: 24px 16px 48px; }
+      h1 { font-size: 26px; }
+      .meta, .two-col { grid-template-columns: 1fr; }
+      nav ol { columns: 1; }
+      table { font-size: 13px; }
+      th, td { padding: 8px; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .page { max-width: none; padding: 18mm; }
+      nav { break-after: page; }
+      section { break-inside: auto; }
+      h2 { break-after: avoid; }
+      table, pre { break-inside: avoid; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>nano-ontoprompt 上传文档模板与说明书</h1>
+      <p class="subtitle">用于帮助业务用户按统一结构梳理知识，再上传给 LLM 自动提取实体、关系、逻辑规则和动作。</p>
+      <div class="meta">
+        <div><strong>适用系统</strong><br />nano-ontoprompt</div>
+        <div><strong>推荐上传格式</strong><br />Markdown / Word</div>
+        <div><strong>核心目标</strong><br />提高 LLM 提取质量</div>
+        <div><strong>默认语言</strong><br />中文业务文档</div>
+      </div>
+    </header>
+
+    <nav>
+      <h2>目录</h2>
+      <ol>
+        <li><a href="#guide">上传文档说明书</a></li>
+        <li><a href="#why">为什么需要模板</a></li>
+        <li><a href="#format">推荐上传格式</a></li>
+        <li><a href="#writing-rules">填写规则</a></li>
+        <li><a href="#workflow">上传和提取步骤</a></li>
+        <li><a href="#template">业务知识梳理模板</a></li>
+        <li><a href="#entities">实体清单</a></li>
+        <li><a href="#relations">关系清单</a></li>
+        <li><a href="#logic">逻辑规则清单</a></li>
+        <li><a href="#actions">动作清单</a></li>
+        <li><a href="#qa">常见问题</a></li>
+      </ol>
+    </nav>
+
+    <section id="guide">
+      <span class="section-label">说明书</span>
+      <h2>1. 上传文档说明书</h2>
+      <p>系统会把上传文件转换成 Markdown 文本，再交给 LLM 提取结构化知识。高质量上传文档的关键，是先把业务知识拆成模型能稳定识别的结构。</p>
+    </section>
+
+    <section id="why">
+      <h2>2. 为什么需要上传模板</h2>
+      <table>
+        <thead>
+          <tr><th>系统输出</th><th>依赖文档中的信息</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>实体 Entities</td><td>业务对象、概念、组织、文档、流程、指标及其属性。</td></tr>
+          <tr><td>关系 Relations</td><td>实体之间的上下级、组成、实例、供给、处理、关联关系。</td></tr>
+          <tr><td>逻辑规则 Logic Rules</td><td>IF-THEN 形式的业务判断、约束、审批、预警规则。</td></tr>
+          <tr><td>动作 Actions</td><td>规则成立后可以执行的操作、输入、输出、执行逻辑。</td></tr>
+        </tbody>
+      </table>
+      <div class="note">如果原始文档只是大段描述、会议纪要或制度截图，LLM 容易漏掉关系、误判实体类型，或者生成空属性和弱动作。按模板整理后，模型能更稳定地识别“谁是什么、谁和谁有关、什么条件触发什么动作”。</div>
+    </section>
+
+    <section id="format">
+      <h2>3. 推荐上传格式</h2>
+      <table>
+        <thead>
+          <tr><th>格式</th><th>推荐程度</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>.md</code> Markdown</td><td>推荐</td><td>最稳定，标题和表格结构清晰，适合按模板填写。</td></tr>
+          <tr><td><code>.docx</code> Word</td><td>推荐</td><td>适合业务人员编辑，上传前避免复杂页眉页脚和嵌套表格。</td></tr>
+          <tr><td><code>.xlsx</code> / <code>.csv</code></td><td>推荐作为补充</td><td>适合实体清单、指标表、供应商表、客户表等结构化数据。</td></tr>
+          <tr><td><code>.pdf</code></td><td>可用</td><td>必须是可复制文字的 PDF；扫描版 PDF 效果差。</td></tr>
+          <tr><td><code>.pptx</code></td><td>可用</td><td>适合流程图和业务概览，但不要作为唯一来源。</td></tr>
+          <tr><td><code>.png</code> / <code>.jpg</code></td><td>不推荐</td><td>当前更适合文字文档，图片里的文字可能提取不稳定。</td></tr>
+        </tbody>
+      </table>
+      <h3>建议的上传包结构</h3>
+      <pre>供应链采购与库存本体/
+  01_业务知识梳理模板.md
+  02_供应商清单.xlsx
+  03_库存指标口径.csv
+  04_采购流程制度.docx</pre>
+      <div class="warning">不要把多个无关领域混在同一次提取中，例如把“采购流程、财务报销、HR 晋升”放在同一套本体里。这样会让实体类型和关系变得混乱。</div>
+    </section>
+
+    <section id="writing-rules">
+      <h2>4. 填写规则</h2>
+      <div class="two-col">
+        <div>
+          <h3>推荐写法</h3>
+          <ul>
+            <li>供应商A</li>
+            <li>安全库存</li>
+            <li>采购申请</li>
+            <li>采购审批流程</li>
+            <li>IF 当前库存 &lt; 安全库存 THEN 生成采购申请。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>不推荐写法</h3>
+          <ul>
+            <li>这个流程</li>
+            <li>相关部门</li>
+            <li>系统会处理</li>
+            <li>库存比较低的时候</li>
+            <li>供应商不好要关注。</li>
+          </ul>
+        </div>
+      </div>
+      <h3>关系写法</h3>
+      <pre>供应商A supply 核心物料
+采购审批 PART-OF 采购流程
+安全库存 关联 采购申请</pre>
+      <h3>动作写法</h3>
+      <table>
+        <thead>
+          <tr><th>问题</th><th>示例</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>什么时候触发</td><td>安全库存补货规则成立。</td></tr>
+          <tr><td>做什么</td><td>自动创建采购申请。</td></tr>
+          <tr><td>需要什么输入</td><td>物料名称、当前库存、安全库存。</td></tr>
+          <tr><td>产生什么输出</td><td>采购申请编号、补货数量、状态消息。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="workflow">
+      <h2>5. 上传和提取操作步骤</h2>
+      <ol>
+        <li>登录系统。</li>
+        <li>进入 Ontologies，创建一个本体项目，名称建议使用“业务领域 + 范围”，例如“供应链采购与库存本体”。</li>
+        <li>进入本体详情页的 Files 标签。</li>
+        <li>上传按模板填写好的 <code>.md</code> 或 <code>.docx</code> 文件；如有结构化清单，可同时上传 <code>.xlsx</code> 或 <code>.csv</code>。</li>
+        <li>进入 LLM Extract 标签。</li>
+        <li>选择对应领域的 Prompt 和模型。</li>
+        <li>如果追求更高准确度，可以在 Settings 的规则列表中开启实体去重、严格类型校验、最低置信度阈值。</li>
+        <li>点击开始提取。</li>
+        <li>提取完成后，依次检查 Entities、Logic Rules、Actions 和 Graph。</li>
+        <li>对低置信度、命名重复或关系错误的内容进行人工修正。</li>
+      </ol>
+    </section>
+
+    <section id="template">
+      <span class="section-label">模板</span>
+      <h2>6. 业务知识梳理上传模板</h2>
+      <div class="note">请业务人员按本模板整理知识后上传。建议保留本模板的一级/二级标题和表头，只替换示例内容。</div>
+
+      <h3>6.1 文档基本信息</h3>
+      <table>
+        <thead><tr><th>字段</th><th>填写内容</th></tr></thead>
+        <tbody>
+          <tr><td>业务领域</td><td>示例：供应链 / 财务 / 医疗 / 法律 / 教育 / HR / 营销 / 其他</td></tr>
+          <tr><td>本体名称</td><td>示例：供应链采购与库存管理本体</td></tr>
+          <tr><td>适用组织或系统</td><td>示例：采购部、仓储系统、ERP</td></tr>
+          <tr><td>文档维护人</td><td>示例：张三 / 采购运营组</td></tr>
+          <tr><td>版本日期</td><td>示例：2026-05-26</td></tr>
+          <tr><td>知识范围</td><td>示例：只覆盖采购申请、供应商选择、库存补货，不覆盖财务付款</td></tr>
+          <tr><td>不应提取的内容</td><td>示例：临时会议纪要、人员闲聊、历史废弃流程</td></tr>
+        </tbody>
+      </table>
+
+      <h3>6.2 业务目标与边界</h3>
+      <ul>
+        <li>识别采购、供应商、物料、仓库、库存、订单之间的关键概念。</li>
+        <li>建立供应商供货、物料入库、库存预警、采购审批之间的关系。</li>
+        <li>提取可以自动触发的业务规则，例如库存低于安全库存时创建采购申请。</li>
+      </ul>
+      <table>
+        <thead><tr><th>范围类型</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>包含</td><td>示例：供应商准入、采购申请、库存预警、质量检验</td></tr>
+          <tr><td>不包含</td><td>示例：付款审批、发票验真、税务处理</td></tr>
+          <tr><td>时间范围</td><td>示例：2025 年版制度及当前执行流程</td></tr>
+          <tr><td>地域/组织范围</td><td>示例：中国区供应链团队</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="entities">
+      <h2>7. 实体清单</h2>
+      <p>实体是业务中的核心对象、概念、组织、文档、流程、产品、指标等。请保证“中文名”在全文中写法一致，后面的关系、规则、动作都要引用同一个中文名。</p>
+      <table>
+        <thead>
+          <tr><th>通用类型</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Organization</td><td>组织、部门、公司、供应商、客户、机构。</td></tr>
+          <tr><td>Product</td><td>产品、服务、商品、方案。</td></tr>
+          <tr><td>Material</td><td>原材料、零部件、物料。</td></tr>
+          <tr><td>Document</td><td>合同、订单、报表、制度、表单。</td></tr>
+          <tr><td>Process</td><td>流程、作业步骤、审批链路。</td></tr>
+          <tr><td>Category</td><td>分类、分层、等级。</td></tr>
+          <tr><td>Facility</td><td>仓库、工厂、门店、医院、校区等设施。</td></tr>
+          <tr><td>Concept</td><td>指标、规则概念、业务术语。</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead>
+          <tr><th>实体编号</th><th>中文名</th><th>英文名</th><th>类型</th><th>定义/描述</th><th>关键属性</th><th>别名/同义词</th><th>来源依据</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>E001</td><td>供应商A</td><td>SupplierA</td><td>Organization</td><td>为核心物料提供供货服务的一级供应商</td><td>评级=A；交付周期=7天；质量合格率=98%；付款账期=30天</td><td>A供应商、Supplier A</td><td>《供应商管理制度》第 2.1 节</td></tr>
+          <tr><td>E002</td><td>安全库存</td><td>SafetyStock</td><td>Concept</td><td>为避免缺货而设置的最低库存阈值</td><td>单位=件；适用范围=核心物料；阈值来源=库存策略</td><td>最低库存、库存红线</td><td>《库存策略》第 3 节</td></tr>
+          <tr><td>E003</td><td>采购申请</td><td>PurchaseRequest</td><td>Document</td><td>库存不足或业务需求触发的采购申请单据</td><td>审批人=采购经理；状态=草稿/审批中/通过；来源=系统自动/人工</td><td>PR、采购需求单</td><td>《采购流程》第 4 节</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="relations">
+      <h2>8. 关系清单</h2>
+      <p>关系用于生成知识图谱的边。“源实体”和“目标实体”必须使用实体清单中的中文名，不要使用别名。</p>
+      <table>
+        <thead><tr><th>关系类型</th><th>使用场景</th><th>示例</th></tr></thead>
+        <tbody>
+          <tr><td>IS-A</td><td>A 是 B 的一种</td><td>关键供应商 IS-A 供应商</td></tr>
+          <tr><td>PART-OF</td><td>A 是 B 的组成部分</td><td>采购审批 PART-OF 采购流程</td></tr>
+          <tr><td>INSTANCE-OF</td><td>A 是 B 的具体实例</td><td>供应商A INSTANCE-OF 一级供应商</td></tr>
+          <tr><td>supply</td><td>供给/提供</td><td>供应商A supply 物料X</td></tr>
+          <tr><td>stores</td><td>存储/保管</td><td>华东仓库 stores 物料X</td></tr>
+          <tr><td>processes</td><td>处理/加工/执行</td><td>采购流程 processes 采购申请</td></tr>
+          <tr><td>关联</td><td>其他明确业务关联</td><td>安全库存 关联 采购申请</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>关系编号</th><th>源实体</th><th>关系类型</th><th>目标实体</th><th>关系说明</th><th>来源依据</th></tr></thead>
+        <tbody>
+          <tr><td>R001</td><td>供应商A</td><td>supply</td><td>核心物料</td><td>供应商A负责向公司供应核心物料</td><td>《供应商合同》第 1 条</td></tr>
+          <tr><td>R002</td><td>安全库存</td><td>关联</td><td>采购申请</td><td>当当前库存低于安全库存时，需要创建采购申请</td><td>《库存策略》第 3.2 节</td></tr>
+          <tr><td>R003</td><td>采购审批</td><td>PART-OF</td><td>采购流程</td><td>采购审批是采购流程中的必经环节</td><td>《采购流程》第 4 节</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="logic">
+      <h2>9. 逻辑规则清单</h2>
+      <p>逻辑规则应写成清晰的 IF-THEN 形式。每条规则必须填写“关联实体”，实体名称必须来自实体清单。</p>
+      <table>
+        <thead><tr><th>规则编号</th><th>规则中文名</th><th>规则英文名</th><th>IF 条件</th><th>THEN 结论</th><th>例外情况</th><th>关联实体</th><th>来源依据</th></tr></thead>
+        <tbody>
+          <tr><td>L001</td><td>安全库存补货规则</td><td>SafetyStockReplenishmentRule</td><td>当前库存 &lt; 安全库存</td><td>生成采购申请，并进入采购审批</td><td>停产物料不触发</td><td>安全库存；采购申请；采购审批</td><td>《库存策略》第 3.2 节</td></tr>
+          <tr><td>L002</td><td>高风险供应商复核规则</td><td>HighRiskSupplierReviewRule</td><td>供应商评级低于 B 或连续两次交付延迟</td><td>触发供应商复核</td><td>已在整改期内的供应商只记录预警</td><td>供应商A；供应商评级；供应商复核</td><td>《供应商管理制度》第 5 节</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="actions">
+      <h2>10. 动作清单</h2>
+      <p>动作是满足规则后可以执行的业务操作。每个动作建议写明触发条件、输入、输出、执行对象和关联规则。</p>
+      <table>
+        <thead><tr><th>动作编号</th><th>动作中文名</th><th>动作英文名</th><th>触发条件</th><th>执行动作</th><th>输入上下文</th><th>输出结果</th><th>关联实体</th><th>关联逻辑规则</th></tr></thead>
+        <tbody>
+          <tr><td>A001</td><td>自动创建采购申请</td><td>AutoCreatePurchaseRequest</td><td>安全库存补货规则成立</td><td>在采购系统中创建采购申请</td><td>material_name；current_stock；safety_stock</td><td>purchase_request_id；status；message</td><td>安全库存；采购申请；核心物料</td><td>安全库存补货规则</td></tr>
+          <tr><td>A002</td><td>触发供应商复核</td><td>TriggerSupplierReview</td><td>高风险供应商复核规则成立</td><td>向供应商管理负责人创建复核任务</td><td>supplier_name；rating；delay_count</td><td>review_task_id；owner；status</td><td>供应商A；供应商复核</td><td>高风险供应商复核规则</td></tr>
+        </tbody>
+      </table>
+      <h3>动作伪代码示例</h3>
+      <pre>动作：自动创建采购申请
+输入：material_name, current_stock, safety_stock
+逻辑：
+1. 如果 current_stock &lt; safety_stock，则创建采购申请。
+2. 采购数量 = safety_stock - current_stock。
+3. 返回采购申请编号、采购数量、触发原因。
+4. 如果 current_stock &gt;= safety_stock，则返回不触发。</pre>
+    </section>
+
+    <section>
+      <h2>11. 关键流程、指标和口径</h2>
+      <h3>流程名称：采购补货流程</h3>
+      <table>
+        <thead><tr><th>步骤</th><th>参与实体</th><th>输入</th><th>处理逻辑</th><th>输出</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>安全库存；核心物料</td><td>当前库存、安全库存</td><td>判断库存是否低于阈值</td><td>是否需要补货</td></tr>
+          <tr><td>2</td><td>采购申请</td><td>补货数量、物料信息</td><td>创建采购申请</td><td>采购申请单</td></tr>
+          <tr><td>3</td><td>采购审批</td><td>采购申请单</td><td>采购经理审批</td><td>审批结果</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>指标名称</th><th>英文名</th><th>定义</th><th>计算方式</th><th>阈值/标准</th><th>关联实体</th></tr></thead>
+        <tbody>
+          <tr><td>当前库存</td><td>CurrentStock</td><td>仓库中可用库存数量</td><td>可用库存 - 锁定库存</td><td>不低于安全库存</td><td>核心物料；仓库</td></tr>
+          <tr><td>质量合格率</td><td>QualityPassRate</td><td>检验合格数量占总检验数量比例</td><td>合格数量 / 检验数量</td><td>不低于 95%</td><td>供应商A；质量检验</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>12. 上传前质量自检</h2>
+      <ul class="checklist">
+        <li>每个重要实体都在实体清单中出现，且中文名写法一致。</li>
+        <li>每个实体至少有 1 个关键属性。</li>
+        <li>每条关系的源实体和目标实体都能在实体清单中找到。</li>
+        <li>每条逻辑规则都使用 IF-THEN 结构。</li>
+        <li>每条逻辑规则至少关联 1 个实体。</li>
+        <li>每个动作都写明触发条件、输入上下文和输出结果。</li>
+        <li>不要把多个业务领域混在一个文档中，除非它们确实属于同一套本体。</li>
+        <li>不要上传扫描图片版 PDF，除非文字可以被复制。</li>
+      </ul>
+    </section>
+
+    <section id="qa">
+      <h2>13. 常见问题</h2>
+      <h3>为什么实体很多但关系很少？</h3>
+      <p>通常是文档只列出了概念，没有明确写出概念之间的关系。请补充“关系清单”，尤其是 IS-A、PART-OF、INSTANCE-OF 和业务关联。</p>
+
+      <h3>为什么动作质量差？</h3>
+      <p>通常是文档只写了“需要处理”“进行提醒”，没有写触发条件、输入、输出和执行逻辑。请补充“动作清单”和动作伪代码。</p>
+
+      <h3>为什么出现重复实体？</h3>
+      <p>通常是同一概念在文档中有多个名称，例如“采购申请”“PR”“采购需求单”混用。请在实体清单中选择一个标准中文名，把其他名称写到“别名/同义词”列。</p>
+
+      <h3>为什么模型提取了不该提取的内容？</h3>
+      <p>请补充“不要提取清单”，并在业务边界中写清楚不包含的范围。</p>
+
+      <h3>多个文件怎么上传更好？</h3>
+      <p>建议一个主模板文档加若干补充表格。主模板负责解释业务语义，表格负责提供结构化明细。不要只上传孤立表格，否则模型可能知道字段和值，但不知道业务含义。</p>
+    </section>
+  </main>
+</body>
+</html>
