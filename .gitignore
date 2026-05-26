@@ -21,6 +21,8 @@ uploads/
 
 # Node
 node_modules/
+frontend/.npm-cache/
+frontend/test-results/
 frontend/dist/
 frontend/.env.local
 
